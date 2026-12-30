@@ -1,5 +1,5 @@
 
-name: build
+name: Sata Menu Build
 
 on: [push, workflow_dispatch]
 
@@ -8,24 +8,31 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
 
-      - name: Unzip
-        run: unzip -o sata-menu-v29-26.2.zip -d project
+      - name: Unzip Sata Menu
+        run: unzip -o sata-menu-v29-26.2-autosprint.zip -d project
 
-      - uses: actions/setup-java@v5
+      - name: Setup Java
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: 25
+          java-version: '25'
 
-      - uses: gradle/actions/setup-gradle@v4
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: 9.9.4
+          gradle-version: '9.9.4'
 
-      - run: gradle build --stacktrace
+      - name: Build
         working-directory: project
+        run: gradle clean build --stacktrace --no-daemon
 
-      - uses: actions/upload-artifact@v4
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
         with:
-          name: sata-menu-v29-jar
+          name: Sata-Menu-26.2-JAR
           path: project/build/libs/*.jar
+          if-no-files-found: error
+          retention-days: 30
