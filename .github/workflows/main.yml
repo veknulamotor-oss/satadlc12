@@ -6,9 +6,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Unzip
-        run: |
-          z=$(ls sata-menu*.zip | sort -V | tail -1)
-          unzip -o "$z" -d project
+        run: unzip -o sata-menu-v28-26.2.zip -d project
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
