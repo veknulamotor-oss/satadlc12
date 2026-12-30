@@ -1,10 +1,9 @@
 
-name: Sata AirStuck Build
+name: build
 
-on: [push, workflow_dispatch]
-
-permissions:
-  contents: read
+on:
+  push:
+  workflow_dispatch:
 
 jobs:
   build:
@@ -15,33 +14,26 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Unzip project
-        run: unzip -o sata-menu-v33-26.2-airstuck-fixed.zip -d project
+        run: unzip -o sata-menu-v33-26.2-airstuck-hud-fix.zip -d project
 
-      - name: Set up Java
+      - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '25'
 
-      - name: Set up Gradle
+      - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '9.9.4'
+          gradle-version: 9.9.4
 
       - name: Build
         working-directory: project
-        run: gradle clean build --no-daemon --stacktrace
-
-      - name: Rename JAR
-        run: |
-          mkdir -p release
-          JAR=$(find project/build/libs -maxdepth 1 -type f -name '*.jar' ! -name '*-sources.jar' ! -name '*-javadoc.jar' | head -n 1)
-          test -n "$JAR"
-          cp "$JAR" release/Sata-26.2-AirStuck-Fixed-1.0.jar
+        run: gradle build --stacktrace
 
       - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
-          name: Sata-26.2-AirStuck-Fixed-1.0
-          path: release/Sata-26.2-AirStuck-Fixed-1.0.jar
+          name: Sata-26.2-AirStuck
+          path: project/build/libs/*.jar
           if-no-files-found: error
