@@ -1,33 +1,22 @@
-
 name: build
-
 on: [push, workflow_dispatch]
-
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - uses: actions/checkout@v4
-
       - name: Unzip
-        run: unzip -o sata-menu-v29-26.2-render-airstuck.zip -d project
-
+        run: unzip -o sata-menu-v31-26.2.zip -d project
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '25'
-
+          java-version: 25
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '9.9.4'
-
-      - name: Build
-        run: gradle build --stacktrace
+          gradle-version: 9.9.4
+      - run: gradle build --stacktrace
         working-directory: project
-
       - uses: actions/upload-artifact@v4
         with:
           name: sata-jar
           path: project/build/libs/*.jar
-          if-no-files-found: error
