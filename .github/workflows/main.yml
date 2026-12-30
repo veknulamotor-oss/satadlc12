@@ -11,19 +11,19 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Unzip Sata Menu
-        run: unzip -o sata-menu-v29-26.2-autosprint.zip -d project
+      - name: Unzip
+        run: unzip -o sata-menu-v29-26.2-render-airstuck.zip -d project
 
       - name: Setup Java
         uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: '25'
+          java-version: 25
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '9.9.4'
+          gradle-version: 9.9.4
 
       - name: Build
         working-directory: project
